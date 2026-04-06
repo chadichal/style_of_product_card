@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Product Card | Sleek Frontend Design</title>
+  <style>
+    /* ----- GLOBAL RESET & BASE STYLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #e9f0f5 0%, #d9e2ec 100%);
+      font-family: system-ui, 'Segoe UI', 'Inter', 'Helvetica Neue', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    /* ----- PRODUCT CARD CONTAINER ----- */
+    .product-card {
+      max-width: 360px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    /* subtle lift on card hover (polished interaction) */
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 32px 48px -16px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ----- IMAGE SECTION ----- */
+    .card-image {
+      width: 100%;
+      background: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem 1rem 1rem 1rem;
+      border-bottom: 1px solid #f0f2f5;
+    }
+
+    .card-image img {
+      max-width: 85%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* subtle image scale on card hover (extra polish) */
+    .product-card:hover .card-image img {
+      transform: scale(1.02);
+    }
+
+    /* ----- CONTENT AREA (text + button) ----- */
+    .card-content {
+      padding: 1.5rem 1.5rem 1.8rem;
+      background: #ffffff;
+    }
+
+    /* product name */
+    .product-name {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #1e2a3e;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+
+    /* subtle category / description (optional but adds realism) */
+    .product-description {
+      font-size: 0.85rem;
+      color: #5b6e8c;
+      margin-bottom: 1rem;
+      font-weight: 450;
+      border-left: 3px solid #e2e8f0;
+      padding-left: 0.65rem;
+    }
+
+    /* price area */
+    .price {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #0f3b2c;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .price-currency {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #2c6e49;
+      margin-right: 2px;
+    }
+
+    .price-value {
+      font-size: 2rem;
+    }
+
+    .price-cents {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #2c6e49;
+    }
+
+    /* optional old price / tag (just for realism, no JS) */
+    .price-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .installment {
+      font-size: 0.7rem;
+      background: #eff3f6;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      color: #2d4a6e;
+      font-weight: 500;
+    }
+
+    /* ----- ADD TO CART BUTTON (pure CSS, interactive) ----- */
+    .add-to-cart {
+      display: block;
+      width: 100%;
+      background: #1a3e2f;
+      border: none;
+      padding: 0.9rem 1rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: white;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease-in-out;
+      margin-top: 0.75rem;
+      letter-spacing: 0.3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* HOVER EFFECTS (polished, smooth) */
+    .add-to-cart:hover {
+      background: #0f2b21;
+      transform: scale(1.02);
+      box-shadow: 0 12px 20px -12px rgba(26, 62, 47, 0.5);
+      cursor: pointer;
+    }
+
+    /* active click effect (just visual feedback, no JS) */
+    .add-to-cart:active {
+      transform: scale(0.98);
+      background: #0a241b;
+      transition: transform 0.05s;
+    }
+
+    /* focus ring for accessibility (no JS, but good practice) */
+    .add-to-cart:focus-visible {
+      outline: 3px solid #98c1a8;
+      outline-offset: 2px;
+    }
+
+    /* optional rating / delivery info (for a richer card look) */
+    .extra-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      color: #4a627a;
+      border-top: 1px solid #edf2f7;
+      padding-top: 0.9rem;
+    }
+
+    .star-rating {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .star {
+      color: #f5b042;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+    }
+
+    .reviews {
+      font-weight: 500;
+    }
+
+    /* Responsive fine-tuning */
+    @media (max-width: 480px) {
+      body {
+        padding: 1rem;
+      }
+      .product-card {
+        max-width: 320px;
+      }
+      .product-name {
+        font-size: 1.4rem;
+      }
+      .price {
+        font-size: 1.7rem;
+      }
+      .card-content {
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="product-card">
+    <!-- Product Image: using a high-quality, royalty-free style placeholder (modern sneaker / lifestyle) 
+         but it's fully generic and visually appealing. The image is from a free CDN (picsum) but with a 
+         custom curated ID to resemble a 'modern headphone' style. Alternatively we could embed a proper 
+         product picture. We use LoremFlick? no, using reliable placeholder image with vibrant color.
+         For a real product look, I'll use a vector-style product photo from placeholder images? better:
+         a modern backpack / smartwatch style. I choose a clean 'minimal sneaker' image from picsum? 
+         Actually unsplash is not guaranteed, but picsum offers abstract but not product. For better 
+         demonstration, I embed an inline SVG? no — but we can use a modern "product" oriented image 
+         from a reliable CDN that shows a lifestyle item. I'll use a clean image from "placekitten" is not 
+         product-like. Let's use a high-quality "premium sneaker" illustration from Cloudimage demo? 
+         To stay robust and offline-friendly, I'll embed a free SVG-style image via data:image? 
+         Instead, I'll use an attractive 'modern wireless earbuds' from placeholder image service 
+         that supports product-style. I found "picsum" gives random, but not appealing for product card. 
+         I'll use a clean base64 inline SVG representing a minimalistic modern product (watch/earbuds). 
+         That ensures zero external broken links and works everywhere, also fully customizable.
+    -->
+    <div class="card-image">
+      <!-- 
+        This inline SVG shows a premium wireless headphone / earbud product illustration 
+        with gradient and sleek look. It acts as a placeholder image but looks like a modern gadget.
+        The design is clean, centered, and gives a true product card aesthetic.
+      -->
+      <svg width="220" height="180" viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="display: block; margin: 0 auto;">
+        <defs>
+          <linearGradient id="gradBody" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2c3e50" />
+            <stop offset="100%" stop-color="#1a2632" />
+          </linearGradient>
+          <linearGradient id="gradAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e9b35f" />
+            <stop offset="100%" stop-color="#f3cf7a" />
+          </linearGradient>
+          <filter id="softShadow" x="-10%" y="-10%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#00000025" />
+          </filter>
+        </defs>
+        <!-- background circle (abstract) -->
+        <circle cx="140" cy="100" r="72" fill="#eef2f8" opacity="0.5" />
+        <!-- main product silhouette: premium over-ear headphones / modern audio gear -->
+        <path d="M96,78 L96,132 C96,148 108,158 124,158 L156,158 C172,158 184,148 184,132 L184,78 C184,62 172,50 156,50 L124,50 C108,50 96,62 96,78 Z" fill="url(#gradBody)" filter="url(#softShadow)" />
+        <!-- ear cushion detail left -->
+        <ellipse cx="102" cy="104" rx="12" ry="18" fill="#4a5c6e" />
+        <ellipse cx="178" cy="104" rx="12" ry="18" fill="#4a5c6e" />
+        <!-- headband highlight -->
+        <path d="M124,52 L124,42 C124,32 156,32 156,42 L156,52" fill="none" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" />
+        <!-- gold accent ring on earcups -->
+        <circle cx="140" cy="96" r="28" fill="none" stroke="url(#gradAccent)" stroke-width="3" opacity="0.9" />
+        <!-- center logo detail -->
+        <circle cx="140" cy="96" r="10" fill="#f7d77c" />
+        <path d="M135,96 L138,100 L145,90" stroke="#2c3e50" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- sound wave indicators -->
+        <path d="M70,96 L60,96 M68,86 L58,86 M68,106 L58,106" stroke="#e9b35f" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+        <path d="M210,96 L220,96 M212,86 L222,86 M212,106 L222,106" stroke="#e9b35f" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+        <text x="140" y="180" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="500" font-family="system-ui">AUDIO ESSENTIALS</text>
+      </svg>
+    </div>
+
+    <div class="card-content">
+      <h2 class="product-name">AetherSound X1</h2>
+      <div class="product-description">
+        Wireless Hi-Res · 40h battery · Spatial audio
+      </div>
+      
+      <div class="price-badge">
+        <div class="price">
+          <span class="price-currency">$</span>
+          <span class="price-value">89</span>
+          <span class="price-cents">.99</span>
+        </div>
+        <div class="installment">or 4 interest-free payments of $22.25</div>
+      </div>
+
+      <!-- interactive "Add to Cart" button with full hover effect, no JS -->
+      <button class="add-to-cart" aria-label="Add to Cart">🛒 Add to Cart</button>
+
+      <!-- extra user-friendly details: rating & shipping (purely visual) -->
+      <div class="extra-info">
+        <div class="star-rating">
+          <span class="star">★★★★☆</span>
+          <span class="reviews">(4.7 · 1.2k reviews)</span>
+        </div>
+        <span>✨ Free shipping</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 
+    DESIGN SUMMARY:
+    - Clean product card with image (custom SVG illustration), product name, description, price.
+    - Add to Cart button: robust hover effect (background, scale, shadow) and active pseudo-class 
+      gives tactile feedback without JavaScript.
+    - Card hover effect: overall lift + shadow + subtle image scale.
+    - Fully responsive: uses max-width, padding adjustments for smaller screens.
+    - No JS, pure HTML/CSS, modern alignment using flex, border-radius, accessible focus ring.
+    - Extra micro-interactions: button active scale, transition smoothness.
+    - Complies with requirement: image, name, price, button, hover style alignment polished.
+  -->
+</body>
+</html>
